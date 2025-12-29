@@ -1,0 +1,19 @@
+Did till AgentLite
+
+from dotenv import load_dotenv
+import os
+
+# Load .env file
+load_dotenv()
+
+# Get OpenAI API key
+os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+
+print("OpenAI API Key loaded successfully", os.getenv("OPENAI_API_KEY"))
+
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model="gpt-4o-mini")
+
+response = llm.invoke("What is LangChain?")
+print(response.content)
